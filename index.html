@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Metro Ticket Booking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+</header>
+
+<!-- 🌐 Full-width Navbar -->
+<nav class="navbar">
+  <div class="navbar-left">
+  <a href="#">
+    <img src="metro.png" class="logo" alt="Metro Logo" />
+  </a>
+  <span class="metro-title">Mumbai Metro Train</span>
+</div>
+
+  <ul class="navbar-menu">
+    <li><a href="#">Home</a></li>
+    <li><a href="#" onclick="showTab('qr')">Book Ticket</a></li>
+    <li><a href="#" onclick="showTab('recharge')">Recharge Card</a></li>
+  </ul>
+</nav>
+
+
+<main class="app-wrapper">
+  <div class="tab-container"> <!-- ✅ KEEP only this one -->
+
+    <div class="tabs">
+      <div class="tab active" data-tab="qr">Ticket Booking</div>
+      <div class="tab" data-tab="recharge">Travel Card Recharge</div>
+    </div>
+
+    <!-- QR and Recharge forms here -->
+
+
+    <!-- QR Ticket Form -->
+    <div class="form-container" id="qr" style="display: block;">
+
+<div class="metro-line-container">
+  <div class="metro-line">
+    <div class="station">
+      <div class="station-dot"></div>
+      <span class="station-name" id="source-label">Source</span>
+    </div>
+    <img src="logo.jpg" alt="Train Icon" class="train-icon" />
+    <div class="station">
+      <div class="station-dot"></div>
+      <span class="station-name" id="destination-label">Destination</span>
+    </div>
+  </div>
+</div>
+
+
+      <form>
+        <label for="origin">Origin<span class="required">*</span></label>
+<select name="origin" id="origin" required>
+  <option value="" disabled selected>Select Origin</option>
+  <option>Versova</option>
+  <option>Andheri West</option>
+  <option>D.N. Nagar</option>
+  <option>Azad Nagar</option>
+  <option>Andheri East</option>
+  <option>Western Express Highway</option>
+  <option>Chakala</option>
+  <option>Airport Road</option>
+  <option>Marol Naka</option>
+  <option>Saki Naka</option>
+  <option>Asalpha</option>
+  <option>Jagruti Nagar</option>
+  <option>Ghatkopar</option>
+  <option>Dahisar East</option>
+  <option>Anand Nagar</option>
+  <option>Kandarpada</option>
+  <option>Mandapeshwar (IC Colony)</option>
+  <option>Eksar</option>
+  <option>Borivali West</option>
+  <option>Shimpoli</option>
+  <option>Kandivali West</option>
+  <option>Dahanukarwadi</option>
+  <option>Valnai-Meeth Chowky</option>
+  <option>Malad West</option>
+  <option>Lower Malad</option>
+  <option>Bangur Nagar</option>
+  <option>Goregaon West</option>
+  <option>Oshiwara</option>
+  <option>Lower Oshiwara</option>
+  <option>Juhu</option>
+  <option>National College</option>
+  <option>Bandra</option>
+  <option>Ali Yavar Jung Marg</option>
+  <option>Colaba</option>
+  <option>Cuffe Parade</option>
+  <option>Vidhan Bhavan</option>
+  <option>Churchgate</option>
+  <option>Hutatma Chowk</option>
+  <option>CST Metro</option>
+  <option>Kalbadevi</option>
+  <option>Girgaon</option>
+  <option>Grant Road</option>
+  <option>Mumbai Central Metro</option>
+  <option>Mahalaxmi</option>
+  <option>Science Museum</option>
+  <option>Acharya Atre Chowk</option>
+  <option>Worli</option>
+  <option>Siddhivinayak</option>
+  <option>Dadar</option>
+  <option>Shitaladevi</option>
+  <option>Dharavi</option>
+  <option>BKC</option>
+  <option>Vidyanagari</option>
+  <option>Santacruz</option>
+  <option>Domestic Airport</option>
+  <option>Sahar Road</option>
+  <option>International Airport</option>
+  <option>MIDC</option>
+  <option>Seepz</option>
+  <option>Wadala</option>
+  <option>Bhakti Park</option>
+  <option>Sewri</option>
+  <option>Prabhadevi</option>
+  <option>Lower Parel</option>
+  <option>Elphinstone Road</option>
+  <option>Shivaji Park</option>
+  <option>Mahim</option>
+  <option>Bandra East</option>
+  <option>Thane</option>
+  <option>Bhiwandi</option>
+  <option>Kalyan</option>
+  <option>Swami Samarth Nagar</option>
+  <option>Kanjurmarg</option>
+  <option>Adarsh Nagar</option>
+  <option>Vikhroli</option>
+  <option>Mira Road East</option>
+  <option>Mira Road West</option>
+  <option>Chhatrapati Shivaji Maharaj International Airport T2</option>
+  <option>Navi Mumbai International Airport</option>
+  <option>Gaimukh</option>
+  <option>Shivaji Chowk</option>
+  <option>Virar</option>
+  <option>Badlapur</option>
+  <option>Taloja</option>
+  <option>Chhatrapati Shivaji Maharaj Terminus</option>
+  <option>Wankhede Stadium</option>
+</select>
+
+<label for="destination">Destination<span class="required">*</span></label>
+<select name="destination" id="destination" required>
+  <option value="" disabled selected>Select Destination</option>
+  <option>Versova</option>
+  <option>Andheri West</option>
+  <option>D.N. Nagar</option>
+  <option>Azad Nagar</option>
+  <option>Andheri East</option>
+  <option>Western Express Highway</option>
+  <option>Chakala</option>
+  <option>Airport Road</option>
+  <option>Marol Naka</option>
+  <option>Saki Naka</option>
+  <option>Asalpha</option>
+  <option>Jagruti Nagar</option>
+  <option>Ghatkopar</option>
+  <option>Dahisar East</option>
+  <option>Anand Nagar</option>
+  <option>Kandarpada</option>
+  <option>Mandapeshwar (IC Colony)</option>
+  <option>Eksar</option>
+  <option>Borivali West</option>
+  <option>Shimpoli</option>
+  <option>Kandivali West</option>
+  <option>Dahanukarwadi</option>
+  <option>Valnai-Meeth Chowky</option>
+  <option>Malad West</option>
+  <option>Lower Malad</option>
+  <option>Bangur Nagar</option>
+  <option>Goregaon West</option>
+  <option>Oshiwara</option>
+  <option>Lower Oshiwara</option>
+  <option>Juhu</option>
+  <option>National College</option>
+  <option>Bandra</option>
+  <option>Ali Yavar Jung Marg</option>
+  <option>Colaba</option>
+  <option>Cuffe Parade</option>
+  <option>Vidhan Bhavan</option>
+  <option>Churchgate</option>
+  <option>Hutatma Chowk</option>
+  <option>CST Metro</option>
+  <option>Kalbadevi</option>
+  <option>Girgaon</option>
+  <option>Grant Road</option>
+  <option>Mumbai Central Metro</option>
+  <option>Mahalaxmi</option>
+  <option>Science Museum</option>
+  <option>Acharya Atre Chowk</option>
+  <option>Worli</option>
+  <option>Siddhivinayak</option>
+  <option>Dadar</option>
+  <option>Shitaladevi</option>
+  <option>Dharavi</option>
+  <option>BKC</option>
+  <option>Vidyanagari</option>
+  <option>Santacruz</option>
+  <option>Domestic Airport</option>
+  <option>Sahar Road</option>
+  <option>International Airport</option>
+  <option>MIDC</option>
+  <option>Seepz</option>
+  <option>Wadala</option>
+  <option>Bhakti Park</option>
+  <option>Sewri</option>
+  <option>Prabhadevi</option>
+  <option>Lower Parel</option>
+  <option>Elphinstone Road</option>
+  <option>Shivaji Park</option>
+  <option>Mahim</option>
+  <option>Bandra East</option>
+  <option>Thane</option>
+  <option>Bhiwandi</option>
+  <option>Kalyan</option>
+  <option>Swami Samarth Nagar</option>
+  <option>Kanjurmarg</option>
+  <option>Adarsh Nagar</option>
+  <option>Vikhroli</option>
+  <option>Mira Road East</option>
+  <option>Mira Road West</option>
+  <option>Chhatrapati Shivaji Maharaj International Airport T2</option>
+  <option>Navi Mumbai International Airport</option>
+  <option>Gaimukh</option>
+  <option>Shivaji Chowk</option>
+  <option>Virar</option>
+  <option>Badlapur</option>
+  <option>Taloja</option>
+  <option>Chhatrapati Shivaji Maharaj Terminus</option>
+  <option>Wankhede Stadium</option>
+</select>
+
+
+       
+
+        <label>Mobile Number<span class="required">*</span></label>
+        <input type="tel" placeholder="Enter Mobile Number" required />
+
+        <label>Ticket Type<span class="required">*</span></label>
+        <select>
+          <option>Single Journey</option>
+          <option>Return Journey</option>
+        </select>
+
+        <div class="ticket-row">
+          <div class="ticket-quantity">
+            <label>Number of Ticket(s)</label>
+            <div class="counter">
+              <button type="button" id="decrease">−</button>
+              <span id="ticketCount">1</span>
+              <button type="button" id="increase">+</button>
+            </div>
+          </div>
+
+          <div class="fare">
+            <label>Total Fare</label>
+            <p class="amount">₹ <span id="totalFare">0</span></p>
+          </div>
+        </div>
+
+        <button type="submit" class="pay-btn">Book Ticket</button>
+      </form>
+    </div>
+
+    <!-- Travel Card Recharge Form -->
+    <div class="form-container" id="recharge" style="display: none;">
+      <form>
+        <label>Card Number<span class="required">*</span></label>
+        <input type="text" placeholder="Enter Card Number" required />
+
+        <label>Mobile Number<span class="required">*</span></label>
+        <input type="tel" placeholder="Enter Mobile Number" required />
+
+        <label>Recharge Amount<span class="required">*</span></label>
+        <input type="number" placeholder="Enter Amount" required />
+
+        <button type="submit" class="pay-btn">Make Payment</button>
+
+        <div class="instructions">
+          <h4>Instruction for Travel Card:</h4>
+          <ul>
+            <li>Online recharge is only available for Store Value Cards, not Trip Cards.</li>
+            <li>After online payment, visit the Ticket Vending Machine (TVM) at metro stations, insert your card, and press the "Webtop up" button to complete the process.</li>
+          </ul>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+<div class="confirmation-screen" id="ticket-confirmation" style="display: none;">
+  <div class="ticket-confirmation-card">
+    <h2>🎟️ Ticket Booked Successfully!</h2>
+   <div class="route-display">
+  <div class="station-info">
+    <label>From</label>
+    <p id="conf-origin">-</p>
+  </div>
+
+  <!-- Your train image in the center -->
+  <img src="tr.jpg" alt="Train Icon" class="train-between" />
+
+  <div class="station-info">
+    <label>To</label>
+    <p id="conf-destination">-</p>
+  </div>
+</div>
+
+    <p><strong>Mobile:</strong> <span id="conf-mobile">-</span></p>
+    <p><strong>Tickets:</strong> <span id="conf-count">-</span></p>
+    <p><strong>Total Fare:</strong> ₹<span id="conf-fare">-</span></p>
+
+   
+    <div class="qr-placeholder">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?data=MetroTicket&size=120x120" alt="QR Code">
+    </div>
+
+    <button class="pay-btn" onclick="window.location.reload()">Book Another Ticket</button>
+  </div>
+</div>
+
+<!-- ✅ Recharge Confirmation Screen -->
+<div class="confirmation-screen" id="recharge-confirmation" style="display: none;">
+  <div class="recharge-card">
+    <h2>💳 Recharge Successful!</h2>
+
+    <!-- Card Image -->
+    <img src="mmrda.webp" alt="Metro Card" class="card-img" />
+
+    <div class="recharge-details">
+      <p><strong>Card No.:</strong> <span id="recharge-cardno">-</span></p>
+      <p><strong>Mobile:</strong> <span id="recharge-mobile">-</span></p>
+      <p><strong>Amount:</strong> ₹<span id="recharge-amount">-</span></p>
+    </div>
+
+    <button class="pay-btn" onclick="window.location.reload()">Recharge Again</button>
+  </div>
+</div>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
